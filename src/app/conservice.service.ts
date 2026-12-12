@@ -18,6 +18,8 @@ export interface adminregistration {
   objcls: user_admin;
   logobjcls: login;
 }
+
+
 const url = "http://localhost:5262/Admin/posttab";
 @Injectable({
   providedIn: 'root'
@@ -67,5 +69,7 @@ export class ConserviceService {
     "http://localhost:5262/Admin/forgotpwd_upd_admin/",
     data,{responseType:'text'})
  }
+
+
 
 }

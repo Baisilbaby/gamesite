@@ -1,0 +1,102 @@
+<ng-container *ngIf="isforgot_pwd; else adminForm">
+
+    <h1>Forgot Password</h1>
+
+    <div class="main">
+        <form>
+
+            <h3>User Change Password</h3>
+
+            <input type="text" placeholder="Enter username"
+                   name="username" [(ngModel)]="user.username" readonly required>
+
+            <input type="password" placeholder="Enter password"
+                   name="password" [(ngModel)]="user.password" required>
+
+            <!-- <input type="password" placeholder="Confirm password"
+                   name="confirm_password" [(ngModel)]="confirm_pwd" required> -->
+
+            <button type="button">Change Password</button>
+
+        </form>
+    </div>
+
+</ng-container>
+
+
+<ng-template #adminForm>
+
+    <ng-container *ngIf="isupdate; else registerForm">
+
+        <h1>User Update</h1>
+
+        <div class="main">
+            <form>
+
+                <h3>User Details</h3>
+
+                <input type="text" placeholder="Enter the name"
+                       name="user_name" [(ngModel)]="user.user_name" required>
+
+                <input type="email" placeholder="Enter the mail"
+                       name="user_email" [(ngModel)]="user.user_email" required>
+
+                <div class="profile-upload">
+                    <img [src]="url" alt="Profile">
+                    <input type="file" (change)="uploadedfile($event)">
+                </div>
+
+                <h3>Login Details</h3>
+
+                <input type="text" placeholder="Enter username"
+                       name="username" [(ngModel)]="user.username" required>
+
+                <input type="password" placeholder="Enter password"
+                       name="password" [(ngModel)]="user.password" required>
+
+                <button type="button">Update</button>
+
+            </form>
+        </div>
+
+    </ng-container>
+
+
+    <ng-template #registerForm>
+
+        <h1>User Register</h1>
+
+        <div class="main">
+            <form (ngSubmit)="user_insertfn()">
+
+                <h3>User Details</h3>
+ 
+                <input type="text" placeholder="Enter the name"
+                       name="user_name" [(ngModel)]="user.user_name" required>
+
+                <input type="email" placeholder="Enter the mail"
+                       name="user_email" [(ngModel)]="user.user_email" 
+                       (blur)="email_exsistfn()" required>
+                        <p class="message">{{ email_msg }}</p>
+                <div class="profile-upload">
+                    <img [src]="url" alt="Profile">
+                    <input type="file" (change)="uploadedfile($event)">
+                </div>
+
+                <h3>Login Details</h3>
+
+                <input type="text" placeholder="Enter username"
+                       name="username" [(ngModel)]="user.username"  (blur)="username_exsistfn()"  required>
+                       <p class="message">{{ username_msg }}</p>
+                <input type="password" placeholder="Enter password"
+                       name="password" [(ngModel)]="user.password" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+            <p>{{ message }}</p>
+        </div>
+
+    </ng-template>
+
+</ng-template>

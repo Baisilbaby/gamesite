@@ -160,7 +160,7 @@ export class AdminComponent {
   }
   
   admin_update(){
-
+  
     const formdata = new FormData();
   
     formdata.append('objcls.admin_id', this.admin.admin_id.toString());

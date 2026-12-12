@@ -1,0 +1,6 @@
+.vs/
+**/.vs/
+gamingsiteapi/.vs/
+bin/
+obj/
+node_modules/
